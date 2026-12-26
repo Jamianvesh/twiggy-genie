@@ -1,0 +1,5 @@
+*.db*
+.env*
+.tmp
+backend/tests
+twiggy_genie_v1/*.csv

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twiggy · Genie</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/icons.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="brand"><span>✳</span>twiggy</a
+        ><button id="location">
+          <i data-lucide="map-pin"></i><span>Bengaluru</span
+          ><i data-lucide="chevron-down"></i>
+        </button>
+        <div class="stretch"></div>
+        <button id="orders"><i data-lucide="receipt-text"></i>Orders</button
+        ><button id="account">
+          <i data-lucide="circle-user-round"></i><span>Sign in</span></button
+        ><button id="bag"><i data-lucide="shopping-bag"></i><b>0</b></button>
+      </nav>
+    </header>
+    <main>
+      <section class="chat panel">
+        <div class="bar">
+          <span class="genie">✦</span>
+          <div>
+            <strong>Genie</strong><small class="online">● &nbsp; Online</small>
+          </div>
+          <div class="stretch"></div>
+          <button id="sound" title="Read replies aloud">
+            <i data-lucide="volume-x"></i></button
+          ><button id="fresh" title="Clear conversation">
+            <i data-lucide="square-pen"></i>New chat
+          </button>
+        </div>
+        <div id="feed" aria-live="polite">
+          <div id="welcome">
+            <div class="hero">
+              <div>
+                <span class="tag">✦ &nbsp; YOUR FOOD ASSISTANT</span>
+                <h1>What are you<br />craving today?</h1>
+                <p>
+                  Tell me your mood, budget or cravings.<br />I’ll find a match
+                  and check with you first.
+                </p>
+              </div>
+              <img
+                src="/bowl.svg"
+                alt="A smiling bowl of noodles with chopsticks"
+              />
+            </div>
+            <h3>Try asking Genie</h3>
+            <div class="suggestions">
+              <button
+                data-prompt="Order something spicy under ₹300 in 30 minutes"
+              >
+                <span>🌶️</span>Spicy under ₹300<small>Within 30 minutes</small>
+              </button>
+              <button data-prompt="Get me a mild lunch">
+                <span>🥗</span>Something light<small>A mild lunch</small>
+              </button>
+              <button data-prompt="Find a dessert under ₹200">
+                <span>🍨</span>A sweet treat<small>Desserts under ₹200</small>
+              </button>
+              <button id="timely">
+                <span>🍲</span>Pick for me<small></small>
+              </button>
+            </div>
+          </div>
+          <div id="messages"></div>
+        </div>
+        <form id="composer">
+          <input
+            aria-label="Message Genie"
+            maxlength="600"
+            required
+            placeholder="Ask Genie for anything delicious…"
+            autocomplete="off"
+          /><button id="mic" type="button" title="Voice input">
+            <i data-lucide="mic"></i></button
+          ><button class="primary" aria-label="Send">
+            <i data-lucide="arrow-up"></i>
+          </button>
+        </form>
+        <div class="note">
+          <i data-lucide="shield-check"></i> Genie always asks before placing an
+          order
+        </div>
+      </section>
+      <aside>
+        <section class="panel cart">
+          <div class="bar">
+            <i data-lucide="shopping-bag"></i><strong>Your cart</strong
+            ><span id="count">0</span>
+            <div class="stretch"></div>
+            <button id="share" title="Group order">
+              <i data-lucide="users"></i>Group
+            </button>
+          </div>
+          <div id="basket"></div>
+        </section>
+        <section class="panel prefs">
+          <div class="bar">
+            <i data-lucide="sliders-horizontal"></i><strong>Preferences</strong>
+            <div class="stretch"></div>
+            <button id="edit">Edit</button>
+          </div>
+          <div id="settings"></div>
+        </section>
+        <div id="tracking"></div>
+      </aside>
+    </main>
+    <dialog>
+      <div class="bar">
+        <strong id="title"></strong>
+        <div class="stretch"></div>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="alert"></div>
+  </body>
+</html>
