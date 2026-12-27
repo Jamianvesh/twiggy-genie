@@ -1,0 +1,167 @@
+/* Page shell: header, two-column layout, toast and responsive rules. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #ffffffd9;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav,
+main {
+  width: min(1190px, 94%);
+  margin: auto;
+}
+
+nav {
+  height: 70px;
+  gap: 14px;
+}
+
+.brand {
+  font-size: 30px;
+  text-decoration: none;
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: -2px;
+  gap: 5px;
+}
+
+.brand span {
+  font-size: 36px;
+  line-height: 1;
+  color: var(--saffron);
+}
+
+#location {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  border-radius: 0;
+}
+
+#location svg:last-child {
+  width: 15px;
+}
+
+#account {
+  background: var(--green);
+  color: white;
+  padding: 10px 18px;
+}
+
+#account:hover:not(:disabled) {
+  background: var(--green-bright);
+  color: white;
+}
+
+#bag,
+[hidden] {
+  display: none !important;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  margin: 24px auto;
+  align-items: start;
+}
+
+aside {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 94px;
+}
+
+.splash {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 60dvh;
+  color: var(--gray);
+}
+
+#toast:not(:empty) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  background: #18392c;
+  color: white;
+  border-radius: 14px;
+  padding: 12px 22px;
+  z-index: 20;
+  box-shadow: 0 10px 30px #0b1f1666;
+  animation: rise 0.2s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+@media (max-width: 980px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 800px) {
+  nav {
+    height: 60px;
+    gap: 3px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+
+  .brand span {
+    font-size: 28px;
+  }
+
+  #account,
+  #orders,
+  #location,
+  #bag {
+    font-size: 0;
+    padding: 9px;
+    gap: 0;
+    border: none;
+  }
+
+  #account {
+    background: none;
+    color: var(--ink);
+  }
+
+  #location span,
+  #bag b {
+    font-size: 12px;
+    margin: 0 4px;
+  }
+
+  #location svg:first-child {
+    display: none;
+  }
+
+  #bag {
+    display: flex !important;
+  }
+
+  main {
+    display: block;
+    margin: 10px auto;
+  }
+
+  aside {
+    position: static;
+    margin-top: 12px;
+  }
+}

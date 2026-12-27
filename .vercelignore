@@ -1,5 +1,10 @@
-*.db*
+backend/data/*.db*
 .env*
-.tmp
+backend/.env*
+backend/.tmp
+frontend/.tmp
+frontend/tests
 backend/tests
-twiggy_genie_v1/*.csv
+backend/data/twiggy_genie_v1/*.csv
+
+backend/.twiggy/

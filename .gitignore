@@ -6,4 +6,5 @@ node_modules/
 *.log
 .tmp/
 playwright-report/
-public/
+frontend/dist/
+.twiggy/

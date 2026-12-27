@@ -1,0 +1,209 @@
+/* Right-hand column: cart, live order and safety rules. */
+.cart .bar {
+  min-height: 62px;
+  padding: 14px 16px;
+  gap: 7px;
+}
+
+#count {
+  background: var(--mint);
+  color: var(--green);
+  padding: 1px 9px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+#share,
+#edit,
+#clear-cart {
+  padding: 5px 9px;
+  gap: 5px;
+  color: var(--green);
+  font-size: 12px;
+  border: 1px solid var(--line);
+}
+
+#clear-cart {
+  color: var(--gray);
+}
+
+#clear-cart:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #f3c2bd;
+}
+
+#clear-cart svg,
+#share svg {
+  width: 15px;
+  height: 15px;
+}
+
+#basket,
+#settings {
+  padding: 18px 20px;
+}
+
+.empty {
+  text-align: center;
+  padding: 22px 0 28px;
+}
+
+.empty svg {
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 16px;
+  background: var(--mint);
+  border-radius: 50%;
+  padding: 20px;
+  color: var(--green);
+  stroke-width: 1.45;
+}
+
+.empty strong {
+  font-size: 16px;
+}
+
+.empty small {
+  margin: 6px auto 0;
+  max-width: 220px;
+}
+
+.restaurant {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.restaurant small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.restaurant svg {
+  width: 13px;
+  height: 13px;
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lines li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.lines li > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lines .name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.stepper button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 9px;
+  background: var(--mint);
+  color: var(--green);
+}
+
+.stepper svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stepper span {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stepper small {
+  margin-left: auto;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.meter {
+  margin: 8px 0 4px;
+}
+
+.meter-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: #e8eee7;
+  overflow: hidden;
+}
+
+.meter-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4cbf8a, var(--green-bright));
+  transition: width 0.3s;
+}
+
+.meter.over .meter-bar span {
+  background: linear-gradient(90deg, #f59f6b, #d9480f);
+}
+
+.meter.over small {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#basket .primary {
+  width: 100%;
+  margin-top: 14px;
+}
+
+#tracking:not(:empty) {
+  display: grid;
+  gap: 2px;
+  padding: 16px 18px 12px;
+  background: linear-gradient(180deg, #e6f5e6, #f4fbf4);
+  border-color: #bfdcc9;
+}
+
+.prefs .address {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.prefs .address svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pills.static .pill {
+  cursor: default;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@twiggy/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/integration.test.js tests/agent.test.js",
+    "eval": "node tests/eval.js",
+    "eval:local": "node tests/eval.js http://127.0.0.1:3000",
+    "smoke": "node tests/live.js"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.156",
+    "@ai-sdk/groq": "^3.0.86",
+    "@ai-sdk/openai-compatible": "^2.0.96",
+    "@libsql/client": "^0.15.15",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@vercel/blob": "^3.0.1",
+    "ai": "^6.0.353",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
+    "mongodb": "^6.22.0",
+    "mongodb-memory-server-core": "^10.4.3",
+    "zod": "^4.6.7"
+  }
+}

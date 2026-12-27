@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { start } from "./http.js";
-import { status } from "../commerce/orders.js";
-import { dishes, restaurants, safe } from "../commerce/catalog.js";
+import { status } from "../src/commerce/orders.js";
+import { dishes, restaurants, safe } from "../src/commerce/catalog.js";
 const profile = {
   city: "Bengaluru",
   diet: "veg",
@@ -122,7 +122,7 @@ test("Genie edits, approval, group invite and authentication", async (t) => {
   assert.equal((await chat("my usual")).done, "preview");
 });
 test("simulator, expiry, diet and allergen rules", async () => {
-  const { place } = await import("../commerce/orders.js");
+  const { place } = await import("../src/commerce/orders.js");
   assert.throws(
     () =>
       place(

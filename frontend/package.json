@@ -1,0 +1,19 @@
+{
+  "name": "@twiggy/frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "browser": "node tests/browser.js",
+    "group": "node tests/group-browser.js"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^7.3.8"
+  }
+}

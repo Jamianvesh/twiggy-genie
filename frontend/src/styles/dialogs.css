@@ -1,0 +1,98 @@
+/* Modal dialogs and form controls. */
+dialog {
+  width: min(460px, 95vw);
+  padding: 0;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #102e2778;
+  backdrop-filter: blur(2px);
+}
+
+dialog[open] {
+  animation: pop 0.18s ease-out;
+}
+
+#content {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  max-height: 75dvh;
+  overflow: auto;
+}
+
+#content > button {
+  border: 1px solid var(--line);
+  text-align: left;
+  justify-content: flex-start;
+}
+
+#content > button.primary {
+  border: 0;
+  justify-content: center;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+dialog input,
+dialog select,
+.setup input,
+.setup select {
+  display: block;
+  border: 1px solid #ced9d0;
+  border-radius: 11px;
+  padding: 10px 12px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  background: white;
+}
+
+dialog input:focus,
+dialog select:focus,
+.setup input:focus,
+.setup select:focus {
+  outline: 0;
+  border-color: var(--green-bright);
+  box-shadow: 0 0 0 3px #17805c22;
+}
+
+dialog code {
+  background: #eef3ed;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.error:empty {
+  display: none;
+}
+
+.order {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.order ul {
+  margin: 8px 0;
+  padding-left: 18px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.order .row button {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}

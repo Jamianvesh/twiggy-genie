@@ -1,7 +1,16 @@
 import { start } from "./http.js";
 import { readFileSync } from "node:fs";
-const cases = JSON.parse(readFileSync("twiggy_genie_v1/intents.json"));
+const cases = JSON.parse(
+  readFileSync(
+    new URL("../data/twiggy_genie_v1/intents.json", import.meta.url),
+  ),
+);
 const { post, token, close } = await start(process.argv[2]);
+let cost = 0,
+  unknownCost = false,
+  inputTokens = 0,
+  outputTokens = 0;
+const engines = {};
 let passed = 0,
   violations = 0,
   calls = 0,
@@ -14,6 +23,13 @@ try {
     const res = await post("/api/chat", { message: c.text }, t);
     latency += performance.now() - startTime;
     calls += res.calls;
+    engines[res.engine] = (engines[res.engine] || 0) + 1;
+    if (res.usage) {
+      inputTokens += res.usage.inputTokens;
+      outputTokens += res.usage.outputTokens;
+      if (res.usage.costUSD == null) unknownCost = true;
+      else cost += res.usage.costUSD;
+    }
     const { items, total, eta_minutes } = res.cart;
     const violation =
       items.some(
@@ -75,7 +91,10 @@ try {
     violations,
     avgCalls: calls / cases.length,
     avgMs: Math.round(latency / cases.length),
-    modelCostUSD: 0,
+    engines,
+    inputTokens,
+    outputTokens,
+    modelCostUSD: unknownCost ? "Unknown provider rate" : cost,
   });
   if (violations) process.exitCode = 1;
 } finally {

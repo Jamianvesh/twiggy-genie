@@ -3,7 +3,7 @@ process.env.TEST_DB = "1";
 delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.VERCEL;
 export async function start(remote) {
-  const { default: app } = await import("../app.js");
+  const { default: app } = await import("../src/app.js");
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
   const url = remote || "http://127.0.0.1:" + server.address().port;

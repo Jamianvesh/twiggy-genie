@@ -1,1 +1,1 @@
-export { default } from "../backend/app.js";
+export { default } from "../backend/src/app.js";

@@ -1,5 +1,5 @@
 {
-  "outputDirectory": "public",
+  "outputDirectory": "frontend/dist",
   "headers": [
     {
       "source": "/(.*)",
@@ -14,7 +14,7 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "{frontend/**,twiggy_genie_v1/*.json,node_modules/lucide/dist/umd/lucide.min.js}",
+      "includeFiles": "backend/data/twiggy_genie_v1/*.json",
       "maxDuration": 60
     }
   },
